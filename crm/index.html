@@ -9,12 +9,12 @@
   <meta name="theme-color" content="#0d29b2">
   <link rel="canonical" href="https://baza-biznes.ru/crm/">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="../assets/fonts/Gilroy-Regular.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="../assets/fonts/Gilroy-SemiBold.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="../css/crm-landing.css">
+  <link rel="stylesheet" href="../css/style.css?v=20260831-static">
   <link rel="stylesheet" href="../css/cookie-consent.css?v=20260904-ym1">
+  <link rel="stylesheet" href="../css/crm-landing.css?v=20261213">
+  <link rel="stylesheet" href="../css/crm-demo.css?v=20261213">
   <script src="../js/cookie-consent.js?v=20260912-auto1" defer></script>
-  <script src="../js/crm-landing.js" defer></script>
+  <script src="../js/crm-landing.js?v=20261213" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="БАЗА">
   <meta property="og:locale" content="ru_RU">
@@ -26,63 +26,412 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Service","name":"Разработка индивидуальной CRM","description":"Проектирование и разработка CRM под процессы и задачи компании","provider":{"@type":"Organization","name":"БАЗА","url":"https://baza-biznes.ru/"},"areaServed":{"@type":"Country","name":"Россия"},"url":"https://baza-biznes.ru/crm/"}
   </script>
+  <script src="../js/crm-demo.js?v=20261213" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Перейти к содержимому</a>
-  <header class="site-header" id="top">
-    <div class="wrap header-inner">
-      <a class="brand" href="../" aria-label="БАЗА — главная"><span class="brand-mark" aria-hidden="true">Б</span><span>БАЗА</span></a>
-      <nav class="desktop-nav" aria-label="Навигация по странице">
-        <a href="#problems">Задачи</a><a href="#platform">Возможности</a><a href="#start">Как начинаем</a><a href="#questions">Вопросы</a>
-      </nav>
-      <a class="header-cta" href="https://t.me/atanas_05" target="_blank" rel="noopener noreferrer" data-goal="crm_telegram_header">Обсудить CRM <span aria-hidden="true">↗</span></a>
-      <details class="mobile-nav"><summary aria-label="Открыть меню"><span></span><span></span><span></span></summary><nav aria-label="Мобильная навигация"><a href="#problems">Задачи</a><a href="#platform">Возможности</a><a href="#start">Как начинаем</a><a href="#questions">Вопросы</a><a href="https://t.me/atanas_05" target="_blank" rel="noopener noreferrer" data-goal="crm_telegram_menu">Обсудить CRM ↗</a></nav></details>
+
+<!-- ===== SVG SPRITE ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Логотип БАЗА -->
+    <symbol id="logo-baza" viewBox="0 0 81.69 20.61">
+      <path d="M2.1 0.18H12.78V3.72H4.5C3.75 3.72 3.57 4.2 3.57 4.62V7.5C3.57 7.86 3.75 8.01 4.08 8.01H10.38C15.12 8.01 16.89 11.28 16.89 14.37C16.89 17.61 14.94 20.43 10.38 20.43H0V16.89H10.53C12.45 16.89 13.32 15.66 13.32 14.19C13.32 12.78 12.51 11.4 10.5 11.4H3.21C0.99 11.4 0.03 10.47 0.03 8.19V2.01C0.03 0.929999 0.69 0.18 2.1 0.18Z"/>
+      <path d="M36.37 20.61L34.78 16.44H23.44L21.79 20.61H17.89L25 2.61C25.69 0.69 27.13 0 29.26 0C31.36 0 32.8 0.69 33.46 2.61L40.3 20.61H36.37ZM28.21 4.32L24.76 13.08H33.52L30.22 4.32C30.04 3.84 29.71 3.63 29.23 3.63C28.75 3.63 28.42 3.84 28.21 4.32Z"/>
+      <path d="M41.33 0.18H51.44C56.21 0.18 58.22 2.49 58.22 5.61C58.22 8.01 57.2 9.48 55.34 10.26C57.26 11.07 58.28 12.57 58.28 15C58.28 18.03 56.3 20.43 51.53 20.43H41.3V16.89H51.53C53.6 16.89 54.59 15.93 54.59 14.31C54.59 12.69 53.54 11.88 51.5 11.88H45.26V8.67H51.41C53.48 8.67 54.5 7.92 54.5 6.24C54.5 4.71 53.57 3.72 51.44 3.72H41.33V0.18Z"/>
+      <path d="M77.76 20.61L76.17 16.44H64.83L63.18 20.61H59.28L66.39 2.61C67.08 0.69 68.52 0 70.65 0C72.75 0 74.19 0.69 74.85 2.61L81.69 20.61H77.76ZM69.6 4.32L66.15 13.08H74.91L71.61 4.32C71.43 3.84 71.1 3.63 70.62 3.63C70.14 3.63 69.81 3.84 69.6 4.32Z"/>
+    </symbol>
+    <!-- Плюс (аккордеон, 12px) -->
+    <symbol id="ic-plus-sm" viewBox="0 0 12 12">
+      <path d="M6 0V5M7 6H12M6 7.5V12M5 6H0" fill="none" stroke="currentColor"/>
+    </symbol>
+    <!-- Плюс (FAQ, 24px) -->
+    <symbol id="ic-plus" viewBox="0 0 24 24">
+      <path d="M12 0V10M14 12H24M12 15V24M10 12H0" fill="none" stroke="currentColor"/>
+    </symbol>
+    <!-- Тройной плюс (декор) -->
+    <symbol id="ic-plus3" viewBox="0 0 46 12">
+      <path d="M6 0V5M7 6H12M6 7.5V12M5 6H0M23 0V5M24 6H29M23 7.5V12M22 6H17M40 0V5M41 6H46M40 7.5V12M39 6H34" fill="none" stroke="currentColor"/>
+    </symbol>
+    <!-- Стрелка в круге -->
+    <symbol id="ic-circle-arrow" viewBox="0 0 35 35">
+      <circle cx="17.5" cy="17.5" r="17.5" fill="var(--ca-bg, #0D29B2)"/>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M22.157 18.711L16.5 24.368L15.086 22.954L20.036 18.004L15.086 13.054L16.5 11.64L22.157 17.297C22.548 17.688 22.548 18.32 22.157 18.711Z" fill="var(--ca-fg, #FFFFFF)"/>
+    </symbol>
+    <!-- Звезда -->
+    <symbol id="ic-star" viewBox="0 0 24 24">
+      <path d="M5.825 21L7.45 13.975L2 9.25L9.2 8.625L12 2L14.8 8.625L22 9.25L16.55 13.975L18.175 21L12 17.275L5.825 21Z"/>
+    </symbol>
+    <!-- Telegram -->
+    <symbol id="ic-tg" viewBox="2 2 20 20">
+      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+    </symbol>
+    <!-- Max messenger -->
+    <symbol id="ic-max" viewBox="0 0 42 42">
+      <path d="M20.44 0.56C8.27167 1.19583 0.239167 10.7392 0.746667 22.7733C0.968333 28.0408 3.08583 32.5733 3.5875 37.5725C3.71583 38.8675 3.3425 40.4658 4.83583 41.0317C6.67333 41.7258 9.49083 40.5592 11.0308 39.4917C11.5558 39.1358 12.0575 38.7217 12.4425 38.2083C14.035 39.2642 15.5458 40.285 17.4417 40.74C25.7892 42.7408 34.9358 38.1617 39.0017 30.8058C46.6433 16.9867 36.3125 -0.268333 20.44 0.56ZM15.715 29.4C15.0558 29.9133 14.42 30.6133 13.6908 31.0158C12.635 31.5817 12.3083 30.9925 11.9117 30.0592C10.6633 27.09 10.5117 22.0325 11.2408 18.9233C12.2208 14.6942 15.4933 10.9725 19.9908 10.5758C24.5408 10.1733 28.7642 12.4833 30.6717 16.6542C34.895 25.935 24.0858 35.0992 15.715 29.4058V29.4Z"/>
+    </symbol>
+    <!-- Флаг РФ -->
+    <symbol id="ic-flag-ru" viewBox="0 0 36 36">
+      <path fill="#CE2028" d="M36 27a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4v-4h36v4z"/>
+      <path fill="#22408C" d="M0 13h36v10H0z"/>
+      <path fill="#EEE" d="M32 5H4a4 4 0 0 0-4 4v4h36V9a4 4 0 0 0-4-4z"/>
+    </symbol>
+    <!-- Текстура «жидкие блики» (замена растровой) -->
+    <filter id="caustics" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.011 0.019" numOctaves="3" seed="7" result="noise"/>
+      <feDiffuseLighting in="noise" lighting-color="#7f9dff" surfaceScale="4" result="light">
+        <feDistantLight azimuth="45" elevation="58"/>
+      </feDiffuseLighting>
+      <feComposite in="light" in2="SourceGraphic" operator="arithmetic" k1="1.4" k2="0" k3="0.35" k4="0"/>
+    </filter>
+  </defs>
+</svg>
+
+<!-- ===== HEADER ===== -->
+<header class="header container" id="top">
+  <a class="header__logo" href="../index.html" aria-label="БАЗА — на главную">
+    <svg class="logo-svg"><use href="#logo-baza"/></svg>
+  </a>
+  <div class="header__right">
+    <nav class="header__nav" id="site-menu" aria-label="Разделы сайта">
+      <a href="../uslugi.html">Услуги</a>
+      <a href="../o-nas.html">О нас</a>
+      <a href="../otzyvy.html">Отзывы</a>
+      <a href="../keisy.html">Кейсы</a>
+      <a href="../kontakty.html">Контакты</a>
+    </nav>
+    <a class="header__cta" href="tel:+79166353605">Позвонить</a>
+    <button class="header__burger" type="button" aria-label="Меню" aria-controls="site-menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero container">
+    <div class="hero__content">
+      <h1 class="h-xl">CRM под процессы вашей компании</h1>
+      <p class="hero__sub">Объединяем заявки, задачи и документы. Команда ведёт заказ до выполнения, руководитель видит сроки и ответственных.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="https://t.me/atanas_05" target="_blank" rel="noopener" data-goal="crm_telegram_hero">Обсудить задачу <span class="btn__icon btn__icon--b" aria-hidden="true">Б</span></a>
+        <p class="crm-cta-note">Первая консультация бесплатная</p>
+        <button class="btn btn--outline" type="button" data-open-quiz hidden>Собрать прототип CRM</button>
+      </div>
     </div>
-  </header>
+    <div class="hero__art"><img src="../assets/hero-art.png" alt=""></div>
+  </section>
 
-  <main id="main">
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title">CRM под процессы <em>вашей компании</em></h1>
-        <p class="hero-lead">Проектируем и создаём систему под вашу компанию. Клиенты, задачи, документы и показатели — в одном рабочем пространстве.</p>
-        <div class="hero-actions"><a class="button button-primary" href="https://t.me/atanas_05" target="_blank" rel="noopener noreferrer" data-goal="crm_telegram_hero">Обсудить CRM <span aria-hidden="true">↗</span></a><a class="text-link" href="#start">Как начинаем <span aria-hidden="true">↓</span></a></div>
-        <p class="hero-note">Первый шаг — бесплатный разбор задачи. Затем согласуем проектирование первого процесса или отдела.</p>
+  <section class="problems">
+    <div class="problems__inner container">
+      <h2 class="h-xl">Когда стоит пересмотреть CRM</h2>
+      <svg class="problems__decor" aria-hidden="true"><use href="#ic-plus3"/></svg>
+      <div class="problems__grid">
+        <article class="problem-card">
+          <h3>Один заказ вводят несколько раз</h3>
+          <p>Менеджер заводит заказ в CRM, производство переносит его в таблицу, бухгалтерия заново вводит реквизиты в 1С.</p>
+        </article>
+        <article class="problem-card">
+          <h3>Работа уходит в переписку</h3>
+          <p>В CRM нет нужного этапа. Сотрудники согласуют детали в чате, а в карточке заказа остаётся старый статус.</p>
+        </article>
+        <article class="problem-card">
+          <h3>Отчёт собирают вручную</h3>
+          <p>Чтобы узнать, какие заказы просрочены, руководитель запрашивает данные у нескольких отделов и сверяет таблицы.</p>
+        </article>
+        <article class="problem-card">
+          <h3>Сроки держат в голове</h3>
+          <p>Менеджер сам проверяет, кто из поставщиков ответил и кому нужно напомнить. Если пропустить ответ, может сдвинуться поставка.</p>
+        </article>
       </div>
-      <div class="hero-visual" role="img" aria-label="Иллюстрация возможной CRM: заявка связана с задачами, документами и показателями">
-        <div class="visual-top"><span class="visual-logo">БАЗА <b>/ CRM</b></span><span class="visual-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
-        <div class="visual-body">
-          <div class="visual-sidebar"><span class="visual-side-current">Клиенты</span><span>Задачи</span><span>Документы</span><span>Показатели</span></div>
-          <div class="visual-workspace"><div class="visual-workspace-head"><span>Единый маршрут работы</span><span class="visual-pill">Пример структуры</span></div><div class="flow-row"><div class="flow-item"><small>01 / Обращение</small><strong>Клиент и заявка</strong><span>Контекст и история</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-item"><small>02 / Работа</small><strong>Задачи и этапы</strong><span>Сроки и ответственные</span></div></div><div class="flow-row flow-row-bottom"><div class="flow-item"><small>03 / Результат</small><strong>Документы</strong><span>Согласование и учёт</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-item flow-item-blue"><small>04 / Управление</small><strong>Показатели</strong><span>Картина для руководителя</span></div></div></div>
+    </div>
+  </section>
+
+  <section class="for-whom container">
+    <h2 class="h-xl">Один заказ для всей команды</h2>
+    <p class="problems__sub">Например, отдел продаж передаёт согласованный заказ в производство. Запись о заказе остаётся общей, а каждый сотрудник видит данные и действия, нужные для его работы.</p>
+    <div class="for-whom__grid">
+      <article class="fw-card">
+        <span class="fw-card__role">Менеджер</span>
+        <h3 class="fw-card__quote">Передаёт заказ</h3>
+        <p class="fw-card__do">Указывает срок и прикладывает договор. После согласования система ставит исполнителю задачу и передаёт документы из карточки заказа.</p>
+      </article>
+      <article class="fw-card">
+        <span class="fw-card__role">Исполнитель</span>
+        <h3 class="fw-card__quote">Ведёт работу</h3>
+        <p class="fw-card__do">Видит, что нужно сделать и к какому сроку. Меняет статус по мере выполнения, а CRM сохраняет время каждого перехода.</p>
+      </article>
+      <article class="fw-card">
+        <span class="fw-card__role">Руководитель</span>
+        <h3 class="fw-card__quote">Разбирает задержки</h3>
+        <p class="fw-card__do">Видит в отчёте заказы с просрочкой. Открывает карточку и проверяет, когда заказ передали в работу и у кого он сейчас.</p>
+      </article>
+    </div>
+  </section>
+
+<section class="crm-demo container" id="primeri" aria-labelledby="crm-demo-title">
+  <h2 class="h-xl" id="crm-demo-title">Как может выглядеть CRM для вашего бизнеса</h2>
+  <p class="crm-demo__intro">Выберите направление и пройдите три связанных шага. На каждом экране видно, что делает сотрудник и какие данные получает следующий отдел.</p>
+  <p class="crm-demo__disclosure">Примеры интерфейсов. Демонстрационные данные.</p>
+  <div class="crm-demo__panel">
+    <label class="crm-demo__label" for="crm-demo-industry">Направление</label>
+    <select id="crm-demo-industry">
+<option value="0">Строительство</option>
+<option value="1" selected>Производство на заказ</option>
+<option value="2">Серийное производство</option>
+<option value="3">Оптовая торговля</option>
+<option value="4">Розничная сеть</option>
+<option value="5">Маркетплейсы</option>
+<option value="6">Логистика: транспорт и склады</option>
+<option value="7">Управление недвижимостью</option>
+<option value="8">Проектное бюро</option>
+<option value="9">Маркетинговое агентство</option>
+<option value="10">Подбор персонала</option>
+<option value="11">Автосервис</option>
+    </select>
+    <div class="crm-demo__steps" role="group" aria-label="Экраны процесса">
+      <button type="button" aria-pressed="true"><span>01</span><span></span></button>
+      <button type="button" aria-pressed="false"><span>02</span><span></span></button>
+      <button type="button" aria-pressed="false"><span>03</span><span></span></button>
+    </div>
+    <div class="crm-demo__view">
+      <button type="button" class="crm-demo__shot" aria-label="Открыть экран крупнее">
+        <img id="crm-demo-thumbnail" src="screens/02-01.jpg" loading="lazy" decoding="async" width="1600" height="996" alt="Карточка индивидуального заказа">
+      </button>
+      <div class="crm-demo__caption">
+        <div aria-live="polite">
+          <h3 id="crm-demo-step">Приём заказа</h3>
+          <p id="crm-demo-handoff">Менеджер передаёт конструктору требования клиента, стоимость и открытый вопрос по креплению.</p>
         </div>
-        <p class="visual-caption">Состав и логика платформы определяются на проектировании</p>
+        <button type="button" class="btn btn--outline" id="crm-demo-enlarge">Открыть экран крупнее</button>
+        <a class="crm-demo__credit" id="crm-demo-credit" href="https://www.openstreetmap.org/copyright" hidden>© OpenStreetMap contributors · ODbL</a>
+      </div>
+    </div>
+  </div>
+
+  <dialog class="crm-demo__dialog" aria-label="Просмотр экрана CRM">
+    <div class="crm-demo__toolbar">
+      <button type="button" class="btn btn--outline" id="crm-demo-close" autofocus>Закрыть</button>
+      <button type="button" class="btn btn--primary" id="crm-demo-zoom" aria-pressed="false">Увеличить детали</button>
+    </div>
+    <div class="crm-demo__scroll" tabindex="0" aria-label="Изображение можно прокручивать при увеличении">
+      <img width="3600" height="2240" alt="">
+    </div>
+  </dialog>
+</section>
+
+  <section class="crm-try container" id="prototype">
+    <div class="offer__grid">
+      <div class="offer-card">
+        <h2>Попробуйте CRM на своём процессе</h2>
+        <div class="crm-offer-body">
+          <p>Ответьте на три вопроса. Посмотрите, какие этапы, роли и подсказки могут появиться в CRM для вашей компании.</p>
+          <button type="button" class="btn btn--white" data-open-quiz hidden>Собрать прототип CRM <span class="btn__icon btn__icon--b" aria-hidden="true">Б</span></button>
+          <noscript><p>Для интерактивного прототипа включите JavaScript в браузере.</p></noscript>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <dialog class="crm-quiz" aria-labelledby="crm-quiz-title">
+    <button class="btn btn--outline crm-quiz__close" type="button" id="crm-quiz-close">Закрыть</button>
+    <h2 id="crm-quiz-title" tabindex="-1">Прототип вашей CRM</h2>
+    <form class="crm-quiz__form">
+      <p class="crm-quiz__progress" aria-live="polite">Вопрос 1 из 3</p>
+      <fieldset class="crm-quiz__step">
+        <legend>Чем занимается компания?</legend>
+        <label class="crm-demo__label" for="quiz-industry">Выберите направление</label>
+        <select id="quiz-industry" name="industry" required></select>
+      </fieldset>
+      <fieldset class="crm-quiz__step" hidden disabled>
+        <legend>Что мешает работе больше всего?</legend>
+        <label class="crm-quiz__choice"><input name="priority" type="radio" value="handoff" required> Задачи теряются при передаче между сотрудниками</label>
+        <label class="crm-quiz__choice"><input name="priority" type="radio" value="deadline" required> Задержки замечаем слишком поздно</label>
+        <label class="crm-quiz__choice"><input name="priority" type="radio" value="duplicate" required> Одни и те же данные вводим несколько раз</label>
+      </fieldset>
+      <fieldset class="crm-quiz__step" hidden disabled>
+        <legend>Где сейчас ведёте работу?</legend>
+        <label class="crm-quiz__choice"><input name="tools" type="radio" value="sheets" required> В таблицах и мессенджерах</label>
+        <label class="crm-quiz__choice"><input name="tools" type="radio" value="crm" required> В готовой CRM</label>
+        <label class="crm-quiz__choice"><input name="tools" type="radio" value="accounting" required> В 1С или другой учётной системе</label>
+        <label class="crm-quiz__choice"><input name="tools" type="radio" value="none" required> Пока без общей системы</label>
+      </fieldset>
+      <div class="crm-quiz__actions">
+        <button class="btn btn--outline" type="button" id="crm-quiz-back" hidden>Назад</button>
+        <button class="btn btn--primary" type="submit" id="crm-quiz-next">Далее</button>
+      </div>
+    </form>
+
+    <section class="crm-quiz__result" hidden aria-labelledby="crm-quiz-result-title">
+      <h3 id="crm-quiz-result-title" tabindex="-1"></h3>
+      <p class="crm-quiz__note">Интерактивный пример по вашим ответам. Данные в карточке демонстрационные.</p>
+      <div class="crm-demo__steps crm-quiz__route" role="group" aria-label="Этапы прототипа">
+        <button type="button" aria-pressed="true"><span>01</span><span></span></button>
+        <button type="button" aria-pressed="false"><span>02</span><span></span></button>
+        <button type="button" aria-pressed="false"><span>03</span><span></span></button>
+      </div>
+      <div class="why-card crm-quiz__record">
+        <p class="crm-quiz__record-id">Карточка процесса № 001</p>
+        <h4 id="crm-quiz-stage"></h4>
+        <p id="crm-quiz-owner"></p>
+        <p id="crm-quiz-handoff"></p>
+        <p id="crm-quiz-feature"></p>
+        <div class="crm-quiz__actions">
+          <button type="button" class="btn btn--primary" id="crm-quiz-advance">Передать дальше</button>
+        </div>
+        <p class="crm-quiz__status" role="status"></p>
+      </div>
+      <p class="crm-quiz__source"></p>
+      <div class="crm-quiz__actions">
+        <button type="button" class="btn btn--outline" id="crm-quiz-edit">Изменить ответы</button>
+        <a class="btn btn--primary" href="https://t.me/atanas_05" target="_blank" rel="noopener" data-goal="crm_telegram_quiz">Обсудить задачу</a>
       </div>
     </section>
+  </dialog>
 
-    <section class="problem-section" id="problems" aria-labelledby="problems-title"><div class="wrap">
-      <div class="section-intro"><h2 id="problems-title">Когда данные есть, а общей картины нет</h2><p>Система должна помогать команде работать, а руководителю — понимать, что происходит. Обычно необходимость новой CRM становится заметна по таким ситуациям.</p></div>
-      <div class="problem-grid"><article><span>01</span><h3>Данные дублируются</h3><p>Одно и то же вносят в CRM, таблицы и отчёты. На перенос информации уходит время, а расхождения приходится искать вручную.</p></article><article><span>02</span><h3>Нужная логика не помещается в готовую CRM</h3><p>В системе много лишних функций, а важные шаги процесса команда ведёт в сторонних файлах и чатах.</p></article><article><span>03</span><h3>Сотрудники обходят систему</h3><p>Неудобное заполнение приводит к пропущенным данным. Руководитель видит неполную картину и снова спрашивает статус у людей.</p></article><article><span>04</span><h3>Клиент проходит через несколько систем</h3><p>Продажи ведут его в CRM, исполнение — в таблице, учёт — в 1С. Связь между этапами теряется.</p></article></div>
-      <div class="problem-outro"><p>Вместо того чтобы подстраивать компанию под чужой набор полей, мы проектируем рабочую логику под ваши процессы.</p></div>
-    </div></section>
+  <section class="offer container" id="start">
+    <div class="offer__grid">
+      <div class="offer-card">
+        <h2>Начинаем с одного процесса</h2>
+        <div class="crm-offer-body">
+          <p>На бесплатной консультации обсудим, как вы работаете сейчас и с чего стоит начать.</p>
+          <p>Затем на этапе разбора и проектирования опишем работу выбранного отдела, согласуем функции первой версии и решим, как проверить результат.</p>
+          <a class="btn btn--white" href="https://t.me/atanas_05" target="_blank" rel="noopener" data-goal="crm_telegram_design">Обсудить задачу <span class="btn__icon btn__icon--b" aria-hidden="true">Б</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <section class="choice-section wrap" aria-labelledby="choice-title"><div class="choice-panel"><div><h2 id="choice-title">Рассматриваете Битрикс24?</h2><p>Готовая CRM подходит, когда процессы компании укладываются в её возможности. Если нужны собственные этапы, роли и связи между отделами, индивидуальная разработка может стать альтернативой.</p></div><div class="choice-aside"><strong>Разберём на вашей задаче</strong><p>Посмотрим текущий маршрут клиента, данные и инструменты. После этого станет понятнее, что стоит настраивать в существующей системе, а для чего нужна своя платформа.</p></div></div></section>
+  <section class="why container">
+    <h2 class="h-xl">Что можно связать в CRM</h2>
+    <div class="why__grid">
+      <article class="why-card">
+        <h3>Продажи и проекты</h3>
+        <p>Хранить историю общения, распределять заявки и ставить задачи по заказу.</p>
+      </article>
+      <article class="why-card">
+        <h3>Производство и поставки</h3>
+        <p>Вести этапы производства и закупок, фиксировать ответы поставщиков и сроки отгрузки.</p>
+      </article>
+      <article class="why-card">
+        <h3>Документы и учёт</h3>
+        <p>Согласовывать договоры и счета. При необходимости проверить обмен данными с 1С или другой системой учёта.</p>
+      </article>
+      <article class="why-card">
+        <h3>Инструкции и обучение</h3>
+        <p>Показывать сотрудникам инструкции по их роли и назначать задания новичкам.</p>
+      </article>
+      <article class="why-card">
+        <h3>Отчёты и показатели</h3>
+        <p>Отслеживать сроки и результаты по действиям сотрудников в системе. Например, видеть, сколько заявка ждёт первого ответа.</p>
+      </article>
+      <article class="why-card">
+        <h3>Автоматизация и ИИ</h3>
+        <p>Назначать задачи и отправлять напоминания по событиям. При необходимости подключить ИИ, например для разбора входящих обращений.</p>
+      </article>
+    </div>
+  </section>
 
-    <section class="platform-section wrap" id="platform" aria-labelledby="platform-title">
-      <div class="platform-intro"><h2 id="platform-title">Одна платформа. Своя логика для каждого отдела.</h2><p>Состав системы определяем вместе: от одного процесса до связанных направлений работы. Каждый сотрудник видит нужные ему разделы и действия, руководитель — общую картину.</p></div>
-      <div class="platform-layout"><div class="platform-feature"><div class="feature-graphic" aria-hidden="true"><div class="graphic-row"><span>Продажи</span><i></i><span>Исполнение</span></div><div class="graphic-row"><span>Закупки</span><i></i><span>Учёт</span></div><div class="graphic-row"><span>Команда</span><i></i><span>Аналитика</span></div></div><p>Не набор разрозненных инструментов, а связанный маршрут работы компании.</p></div><ul class="platform-list"><li><strong>Клиенты и продажи</strong><span>Заявки, сделки, история взаимодействий.</span></li><li><strong>Задачи и процессы</strong><span>Проекты, этапы, сроки, ответственные.</span></li><li><strong>Операционная работа</strong><span>Производство, закупки, логистика — если они входят в согласованный объём.</span></li><li><strong>Документы и знания</strong><span>Согласования, инструкции, адаптация сотрудников.</span></li><li><strong>Показатели и автоматизация</strong><span>Отчёты, уведомления, повторяющиеся действия.</span></li><li><strong>Интеграции и ИИ</strong><span>Обмен данными с действующими сервисами и ИИ там, где он полезен.</span></li></ul></div>
-      <p class="platform-disclaimer">Подключения и обмен с учётной системой проверяем по возможностям конкретных сервисов и доступу к данным.</p>
-    </section>
+  <section class="steps container">
+    <div class="steps__left">
+      <h2 class="h-xl">Как запускаем CRM</h2>
+      <p class="problems__sub">После проектирования команда проверяет первую версию на своих задачах. По результатам решаем, что доработать и какой отдел подключить дальше.</p>
+    </div>
+    <div class="steps__list">
+      <div class="step">
+        <span class="step__num" aria-hidden="true">01</span>
+        <div class="step__body">
+          <h3>Показываем прототип</h3>
+          <p>Команда проходит знакомый сценарий. Собираем замечания и дорабатываем интерфейс.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step__num" aria-hidden="true">02</span>
+        <div class="step__body">
+          <h3>Собираем первую версию</h3>
+          <p>Разрабатываем согласованные разделы и настраиваем права доступа и автоматические действия.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step__num" aria-hidden="true">03</span>
+        <div class="step__body">
+          <h3>Проверяем на реальных заказах</h3>
+          <p>Обучаем сотрудников и сопровождаем запуск. Проверяем, удобно ли вести заказы и получает ли руководитель нужные данные.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <section class="insight-section" aria-labelledby="insight-title"><div class="wrap insight-grid"><div><h2 id="insight-title">Сотрудники работают. Система собирает данные для управления.</h2><p>Фиксируем статусы, сроки, действия и результаты внутри процесса. Из них формируем показатели, которые помогают увидеть отклонения без ручной сводки из нескольких источников.</p></div><div class="scenario"><p class="scenario-label">Как это может работать</p><ol><li><span>Заявка поступает</span><p>Система сохраняет обращение и назначает ответственного.</p></li><li><span>Работа движется по этапам</span><p>Фиксируются время обработки, срок и результат.</p></li><li><span>Руководитель видит отклонение</span><p>Показатель обновляется на основе действий команды. Для сотрудника можно настроить подсказку или инструкцию.</p></li></ol><p class="scenario-note">Это пример сценария. Конкретную аналитику и автоматизацию определяем на проектировании.</p></div></div></section>
+  <section class="faq">
+    <div class="faq__inner">
+      <h2 class="h-xl">Вопросы о выборе CRM</h2>
+      <div class="faq__list">
+        <details class="acc-item" name="crm-faq" open>
+          <summary class="acc-head"><span class="acc-q">В каких случаях готовой CRM достаточно?</span><svg class="acc-icon" aria-hidden="true"><use href="#ic-plus"/></svg></summary>
+          <div class="acc-body"><p>Возьмите обычный заказ и проверьте, как он проходит в Битрикс24 или другой готовой CRM: от заявки до выполнения. Если настройки покрывают нужные этапы, этого может быть достаточно. Если важные согласования, расчёты и задачи приходится вести отдельно, стоит рассмотреть индивидуальную разработку.</p></div>
+        </details>
+        <details class="acc-item" name="crm-faq">
+          <summary class="acc-head"><span class="acc-q">Можно ли сохранить 1С и другие сервисы?</span><svg class="acc-icon" aria-hidden="true"><use href="#ic-plus"/></svg></summary>
+          <div class="acc-body"><p>На этапе проектирования уточним, какие данные нужно передавать между системами. Возможность обмена зависит от используемых сервисов и доступа к данным.</p></div>
+        </details>
+        <details class="acc-item" name="crm-faq">
+          <summary class="acc-head"><span class="acc-q">Нужно ли переводить всю команду сразу?</span><svg class="acc-icon" aria-hidden="true"><use href="#ic-plus"/></svg></summary>
+          <div class="acc-body"><p>Можно начать с одного отдела. Его сотрудники проверят систему на привычных задачах, и по результатам мы согласуем, что доработать перед расширением.</p></div>
+        </details>
+        <details class="acc-item" name="crm-faq">
+          <summary class="acc-head"><span class="acc-q">От чего зависят сроки и стоимость?</span><svg class="acc-icon" aria-hidden="true"><use href="#ic-plus"/></svg></summary>
+          <div class="acc-body"><p>На оценку влияют объём первой версии, роли сотрудников и обмен данными с другими сервисами. На первой консультации обсуждаем задачу и определяем, что нужно уточнить для оценки.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
 
-    <section class="start-section wrap" id="start" aria-labelledby="start-title"><div class="start-panel"><div class="start-copy"><h2 id="start-title">Не нужно перестраивать всю компанию сразу</h2><p>Начинаем с одного процесса или отдела. Разбираем, как работа идёт сейчас, согласуем функционал и критерии результата. Затем проверяем первый участок в реальной работе и решаем, что развивать дальше.</p><a class="button button-light" href="https://t.me/atanas_05" target="_blank" rel="noopener noreferrer" data-goal="crm_telegram_start">Обсудить CRM <span aria-hidden="true">↗</span></a></div><div class="start-steps"><div><span>Разбор</span><p>Цели, команда, текущие инструменты и узкие места.</p></div><div><span>Проектирование</span><p>Первый процесс, роли, данные, функции и ожидаемый результат.</p></div><div><span>Рабочая проверка</span><p>Удобство для сотрудников и полезность данных для руководителя.</p></div></div></div></section>
-
-    <section class="process-section wrap" aria-labelledby="process-title"><div class="section-intro"><h2 id="process-title">Как создаём CRM</h2><p>Объём и порядок работ фиксируем после разбора. Разработку ведём по согласованным этапам.</p></div><ol class="process-list"><li><span>01</span><strong>Изучаем процесс</strong><p>Смотрим, как устроена работа и где теряются данные или время.</p></li><li><span>02</span><strong>Согласуем функционал</strong><p>Определяем роли, действия, данные и границы первого участка.</p></li><li><span>03</span><strong>Показываем прототип</strong><p>Обсуждаем интерфейс и уточняем рабочие сценарии.</p></li><li><span>04</span><strong>Разрабатываем платформу</strong><p>Создаём согласованные функции и проверяем их на процессе.</p></li><li><span>05</span><strong>Обучаем и запускаем</strong><p>Помогаем команде начать работу и сопровождаем проверку результата.</p></li></ol></section>
-
-    <section class="faq-section" id="questions" aria-labelledby="faq-title"><div class="wrap faq-layout"><div><h2 id="faq-title">Частые вопросы</h2><p>На первой встрече разберём вашу ситуацию и поймём, нужен ли отдельный продукт или достаточно развить существующие инструменты.</p></div><div class="faq-list"><details><summary>Чем индивидуальная CRM отличается от готовой?<span aria-hidden="true">+</span></summary><p>В готовой CRM вы выбираете из предусмотренных функций и настроек. В индивидуальной системе мы сначала описываем вашу логику работы, затем проектируем под неё разделы, действия и роли. Выбор подхода зависит от задач компании.</p></details><details><summary>Можно ли начать с одного отдела?<span aria-hidden="true">+</span></summary><p>Да. Сначала выбираем один процесс или отдел, согласуем функционал и проверяем, как платформа помогает в реальной работе. После этого можно улучшать первый участок или подключать следующий.</p></details><details><summary>Нужно ли отказываться от 1С и других систем?<span aria-hidden="true">+</span></summary><p>Не обязательно. CRM может обмениваться данными с действующей учётной системой и сервисами. Конкретную возможность подключения проверяем по техническим ограничениям и доступу к данным.</p></details><details><summary>Где в CRM используется искусственный интеллект?<span aria-hidden="true">+</span></summary><p>Там, где он решает понятную задачу: например, помогает обрабатывать информацию или подсказывает следующий шаг сотруднику. Сценарии ИИ выбираем после разбора процесса; добавлять его ради самого факта использования не требуется.</p></details><details><summary>Когда можно узнать стоимость и сроки?<span aria-hidden="true">+</span></summary><p>После разбора и определения первого участка. Стоимость и срок зависят от функций, ролей, интеграций и объёма работ. Эти параметры согласуем до разработки.</p></details></div></div></section>
-
-    <section class="contact-section wrap" id="contact" aria-labelledby="contact-title"><div class="contact-panel"><div><h2 id="contact-title">Начнём с вашей задачи</h2><p>Расскажите, чем занимается компания, где сейчас ведёте клиентов и задачи и что хотите изменить. На бесплатной консультации определим, с какого процесса стоит начать.</p></div><div class="contact-actions"><a class="button button-light" href="https://t.me/atanas_05" target="_blank" rel="noopener noreferrer" data-goal="crm_telegram_contact">Написать в Telegram <span aria-hidden="true">↗</span></a><a class="contact-phone" href="tel:+79166353605" data-goal="crm_phone_contact">+7 916 635-36-05</a></div></div></section>
-  </main>
-
-  <footer class="site-footer wrap"><a class="brand" href="../" aria-label="БАЗА — главная"><span class="brand-mark" aria-hidden="true">Б</span><span>БАЗА</span></a><p>Систематизация и автоматизация процессов компании.</p><div><a href="../uslugi.html">Услуги</a><a href="../o-nas.html">О нас</a><a href="../kontakty.html">Контакты</a></div></footer>
+  <section class="lead" id="form">
+    <div class="lead__bg" aria-hidden="true">
+      <svg class="lead__baza"><use href="#logo-baza"/></svg>
+    </div>
+    <div class="lead__card contact-actions">
+      <div class="lead__head">
+        <h2>Расскажите о своей задаче</h2>
+        <p>Напишите, где сейчас ведёте заказы и что команде приходится делать вручную. На первой консультации обсудим, какой процесс стоит разобрать.</p>
+      </div>
+      <div class="contact-actions__links">
+        <a class="contact-actions__link contact-actions__link--primary" href="https://t.me/atanas_05" target="_blank" rel="noopener" data-goal="crm_telegram_final">
+          <strong>Обсудить задачу</strong><span>Telegram</span>
+        </a>
+        <a class="contact-actions__link" href="tel:+79166353605">
+          <strong>Позвонить</strong><span>+7 916 635-36-05</span>
+        </a>
+        <a class="contact-actions__link contact-actions__link--wide" href="mailto:atanasov5nikita@gmail.com">
+          <strong>Написать на почту</strong><span>atanasov5nikita@gmail.com</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer container" id="contacts">
+  <div class="footer__box">
+    <div class="footer__top">
+      <nav class="footer__nav" aria-label="Ссылки в подвале">
+        <a href="../uslugi.html">Услуги</a>
+        <a href="../o-nas.html">О нас</a>
+        <a href="../otzyvy.html">Отзывы</a>
+        <a href="../keisy.html">Кейсы</a>
+        <a href="../kontakty.html">Контакты</a>
+      </nav>
+      <div class="footer__contacts">
+        <p class="footer__label">Телефон:</p>
+        <a class="footer__big" href="tel:+79166353605">+7 916 635-36-05</a>
+        <p class="footer__label">Почта:</p>
+        <a class="footer__big" href="mailto:atanasov5nikita@gmail.com">atanasov5nikita@gmail.com</a>
+      </div>
+      <div class="footer__cta">
+        <p>Свяжитесь с нами удобным способом</p>
+        <a href="../kontakty.html#zayavka" class="btn btn--primary">Открыть контакты</a>
+        <div class="footer__social">
+          <a href="https://t.me/atanas_05" aria-label="Telegram"><svg class="soc"><use href="#ic-tg"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__graphic" aria-hidden="true"><img src="../assets/footer-graphic.png" alt="">
+</div>
+  </div>
+</footer>
 </body>
 </html>
