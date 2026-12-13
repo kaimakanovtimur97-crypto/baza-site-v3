@@ -61,9 +61,11 @@
   color: var(--text);
 }
 .crm-quiz::backdrop { background: rgb(30 30 30 / .76); }
-.crm-quiz__close { margin: 0 0 16px auto; display: flex; padding-inline: 16px; height: 44px; }
+.crm-quiz__bar { position: sticky; top: 0; z-index: 1; background: var(--white); padding-bottom: 6px; margin-bottom: 10px; }
+.crm-quiz__close { margin: 0 0 0 auto; display: flex; padding-inline: 16px; height: 44px; }
 .crm-quiz h2 { font-size: clamp(27px, 4vw, 42px); line-height: 1.05; font-weight: 400; }
 .crm-quiz h3 { font-size: 24px; line-height: 1.12; font-weight: 600; }
+.crm-quiz :is(button, input, select, [tabindex]) { scroll-margin-block: 56px 10px; }
 .crm-quiz h4 { font-size: 23px; font-weight: 600; line-height: 1.15; margin-top: 6px; }
 .crm-quiz__form, .crm-quiz__result { margin-top: 20px; }
 .crm-quiz__progress, .crm-quiz__note, .crm-quiz__source { font-size: 15px; color: var(--text-2); }
@@ -76,8 +78,84 @@
 .crm-quiz__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .crm-quiz__actions .btn { height: auto; min-height: 46px; padding-inline: 16px; white-space: normal; }
 .crm-quiz__note, .crm-quiz__source { margin-top: 10px; }
-.crm-quiz__record { background: var(--bg); padding: 16px; }
-.crm-quiz__record p { margin-top: 8px; }
-.crm-quiz__record .crm-quiz__record-id { margin-top: 0; font-size: 14px; }
-.crm-quiz__status { font-weight: 600; }
-.crm-quiz__route button { overflow-wrap: anywhere; }
+.crm-quiz--wide { width: min(1200px, calc(100% - 24px)); }
+.crm-quiz__hint { color: var(--text-2); line-height: 1.4; margin: 0 0 12px; }
+.crm-quiz__stage-list, .crm-quiz__role-list { display: grid; gap: 12px; }
+.crm-quiz__stage-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px; }
+.crm-quiz__stage-list label, .crm-quiz__role-list label { display: grid; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+.crm-quiz input[type="text"] {
+  width: 100%; min-width: 0; min-height: 46px; margin: 0; padding: 8px 12px;
+  border: 1px solid var(--card-border); border-radius: 12px; font: inherit; color: var(--text);
+}
+.crm-quiz__stage-row .btn, .crm-quiz__add-stage { height: 46px; padding-inline: 14px; }
+.crm-quiz__stage-row .btn:disabled, .crm-quiz__add-stage:disabled { opacity: .48; cursor: default; }
+.crm-quiz__add-stage { margin-top: 12px; }
+.crm-quiz__summary { margin: 12px 0 4px; color: var(--accent); font-weight: 600; }
+.crm-board {
+  display: grid;
+  grid-template-columns: repeat(var(--crm-columns, 3), minmax(170px, 1fr));
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 4px 12px;
+  align-items: stretch;
+}
+.crm-board__column {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 12px;
+}
+.crm-board__heading { display: flex; gap: 8px; align-items: baseline; justify-content: space-between; }
+.crm-board__heading h4 { font-size: 17px; line-height: 1.2; margin: 0; overflow-wrap: anywhere; }
+.crm-board__heading span, .crm-board__empty { font-size: 14px; color: var(--text-2); }
+.crm-task {
+  display: grid;
+  gap: 4px;
+  padding: 10px;
+  background: var(--white);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  color: var(--text);
+  width: 100%;
+  text-align: left;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+.crm-task:hover { background: var(--bg); }
+.crm-task__label { font-size: 15px; }
+.crm-task__meta { font-size: 14px; color: var(--text-2); }
+.crm-board__filters { display: none; }
+.crm-quiz__status:not(:empty), .crm-order__status:not(:empty) { margin-top: 8px; color: var(--accent); font-weight: 600; }
+.crm-order { margin: 16px 0 0; padding: clamp(14px, 2.5vw, 24px); background: var(--bg); }
+.crm-order__back { padding-inline: 14px; height: 44px; margin-bottom: 12px; }
+.crm-order__number { color: var(--accent); font-weight: 600; }
+.crm-order__task { margin-top: 6px; }
+.crm-order__details, .crm-order__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.crm-order__details dt { color: var(--text-2); font-size: 14px; }
+.crm-order__details dd { margin: 3px 0 0; }
+.crm-order__fields label { display: grid; gap: 4px; min-width: 0; }
+.crm-order__fields select { font-size: 16px; }
+.crm-order__help { margin: 12px 0 0; color: var(--text-2); line-height: 1.4; }
+.crm-order .crm-order__checklist { display: grid; gap: 6px; }
+.crm-order__checklist label { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.crm-order__checklist input { width: 18px; height: 18px; }
+.crm-order__history { margin-top: 16px; }
+.crm-order__history summary { cursor: pointer; font-weight: 600; padding-block: 4px; }
+.crm-order__history ul { padding-inline-start: 20px; font-size: 15px; color: var(--text-2); overflow-wrap: anywhere; }
+.crm-order__history time { font-size: 13px; margin-right: 6px; }
+.crm-order__history li + li { margin-top: 4px; }
+
+@media (max-width: 650px) {
+  .crm-board__filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .crm-board__filters .btn {
+    justify-content: flex-start; text-align: left; min-height: 44px; height: auto;
+    font-size: 14px; padding: 8px 10px; overflow-wrap: anywhere; white-space: normal;
+  }
+  .crm-board__filters [aria-pressed="true"] { color: var(--white); background: var(--accent); border-color: var(--accent); }
+  .crm-board { grid-template-columns: minmax(0, 1fr); overflow-x: visible; }
+  .crm-board__column:not(.crm-board__column--active) { display: none; }
+  .crm-order__fields { grid-template-columns: minmax(0, 1fr); }
+}

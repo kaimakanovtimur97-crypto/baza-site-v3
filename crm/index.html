@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="../css/style.css?v=20260831-static">
   <link rel="stylesheet" href="../css/cookie-consent.css?v=20260904-ym1">
   <link rel="stylesheet" href="../css/crm-landing.css?v=20261213">
-  <link rel="stylesheet" href="../css/crm-demo.css?v=20261213">
+  <link rel="stylesheet" href="../css/crm-demo.css?v=20261213-board">
   <script src="../js/cookie-consent.js?v=20260912-auto1" defer></script>
   <script src="../js/crm-landing.js?v=20261213" defer></script>
   <meta property="og:type" content="website">
@@ -26,7 +26,7 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Service","name":"Разработка индивидуальной CRM","description":"Проектирование и разработка CRM под процессы и задачи компании","provider":{"@type":"Organization","name":"БАЗА","url":"https://baza-biznes.ru/"},"areaServed":{"@type":"Country","name":"Россия"},"url":"https://baza-biznes.ru/crm/"}
   </script>
-  <script src="../js/crm-demo.js?v=20261213" defer></script>
+  <script src="../js/crm-demo.js?v=20261213-board" defer></script>
 </head>
 <body>
 
@@ -221,7 +221,7 @@
       <div class="offer-card">
         <h2>Попробуйте CRM на своём процессе</h2>
         <div class="crm-offer-body">
-          <p>Ответьте на три вопроса. Посмотрите, какие этапы, роли и подсказки могут появиться в CRM для вашей компании.</p>
+          <p>Укажите, как проходит заказ и кто за него отвечает. Прототип соберёт доску задач по вашим этапам и карточки, в которых можно менять статус и ответственного.</p>
           <button type="button" class="btn btn--white" data-open-quiz hidden>Собрать прототип CRM <span class="btn__icon btn__icon--b" aria-hidden="true">Б</span></button>
           <noscript><p>Для интерактивного прототипа включите JavaScript в браузере.</p></noscript>
         </div>
@@ -230,10 +230,12 @@
   </section>
 
   <dialog class="crm-quiz" aria-labelledby="crm-quiz-title">
-    <button class="btn btn--outline crm-quiz__close" type="button" id="crm-quiz-close">Закрыть</button>
+    <div class="crm-quiz__bar">
+      <button class="btn btn--outline crm-quiz__close" type="button" id="crm-quiz-close">Закрыть</button>
+    </div>
     <h2 id="crm-quiz-title" tabindex="-1">Прототип вашей CRM</h2>
     <form class="crm-quiz__form">
-      <p class="crm-quiz__progress" aria-live="polite">Вопрос 1 из 3</p>
+      <p class="crm-quiz__progress" aria-live="polite">Вопрос 1 из 5</p>
       <fieldset class="crm-quiz__step">
         <legend>Чем занимается компания?</legend>
         <label class="crm-demo__label" for="quiz-industry">Выберите направление</label>
@@ -252,6 +254,17 @@
         <label class="crm-quiz__choice"><input name="tools" type="radio" value="accounting" required> В 1С или другой учётной системе</label>
         <label class="crm-quiz__choice"><input name="tools" type="radio" value="none" required> Пока без общей системы</label>
       </fieldset>
+      <fieldset class="crm-quiz__step" id="crm-quiz-stages" hidden disabled>
+        <legend>Через какие этапы проходит заказ?</legend>
+        <p class="crm-quiz__hint">Укажите от двух до пяти этапов в порядке работы. Можно оставить предложенные названия или вписать свои.</p>
+        <div class="crm-quiz__stage-list"></div>
+        <button type="button" class="btn btn--outline crm-quiz__add-stage">Добавить этап</button>
+      </fieldset>
+      <fieldset class="crm-quiz__step" id="crm-quiz-roles" hidden disabled>
+        <legend>Кто отвечает за каждый этап?</legend>
+        <p class="crm-quiz__hint">Укажите должности или роли. Например, менеджер, мастер или бухгалтер.</p>
+        <div class="crm-quiz__role-list"></div>
+      </fieldset>
       <div class="crm-quiz__actions">
         <button class="btn btn--outline" type="button" id="crm-quiz-back" hidden>Назад</button>
         <button class="btn btn--primary" type="submit" id="crm-quiz-next">Далее</button>
@@ -259,24 +272,48 @@
     </form>
 
     <section class="crm-quiz__result" hidden aria-labelledby="crm-quiz-result-title">
-      <h3 id="crm-quiz-result-title" tabindex="-1"></h3>
-      <p class="crm-quiz__note">Интерактивный пример по вашим ответам. Данные в карточке демонстрационные.</p>
-      <div class="crm-demo__steps crm-quiz__route" role="group" aria-label="Этапы прототипа">
-        <button type="button" aria-pressed="true"><span>01</span><span></span></button>
-        <button type="button" aria-pressed="false"><span>02</span><span></span></button>
-        <button type="button" aria-pressed="false"><span>03</span><span></span></button>
+      <h3 id="crm-quiz-result-title" tabindex="-1">Доска задач</h3>
+      <p class="crm-quiz__note">Прототип по вашим ответам. Заказы, клиенты и сроки в примере вымышлены.</p>
+      <p class="crm-quiz__summary"></p>
+
+      <div class="crm-board-view">
+        <p class="crm-quiz__hint">Откройте задачу, чтобы посмотреть заказ, сменить ответственного или перенести его на другой этап.</p>
+        <div class="crm-board__filters" role="group" aria-label="Выбрать этап доски"></div>
+        <div class="crm-board" role="region" aria-label="Доска задач"></div>
+        <div class="crm-quiz__status" role="status"></div>
       </div>
-      <div class="why-card crm-quiz__record">
-        <p class="crm-quiz__record-id">Карточка процесса № 001</p>
-        <h4 id="crm-quiz-stage"></h4>
-        <p id="crm-quiz-owner"></p>
-        <p id="crm-quiz-handoff"></p>
-        <p id="crm-quiz-feature"></p>
-        <div class="crm-quiz__actions">
-          <button type="button" class="btn btn--primary" id="crm-quiz-advance">Передать дальше</button>
+
+      <section class="crm-order why-card" hidden aria-labelledby="crm-order-title">
+        <button type="button" class="btn btn--outline crm-order__back">На доску задач</button>
+        <div class="crm-order__header">
+          <p class="crm-order__number"></p>
+          <h4 id="crm-order-title" tabindex="-1"></h4>
+          <p class="crm-order__task"></p>
         </div>
-        <p class="crm-quiz__status" role="status"></p>
-      </div>
+        <dl class="crm-order__details">
+          <div><dt>Клиент</dt><dd class="crm-order__client"></dd></div>
+          <div><dt>Срок</dt><dd class="crm-order__due"></dd></div>
+        </dl>
+        <div class="crm-order__fields">
+          <label>Этап<select id="crm-order-stage"></select></label>
+          <label>Ответственный<select id="crm-order-owner"></select></label>
+        </div>
+        <p class="crm-order__help"></p>
+        <fieldset class="crm-order__checklist">
+          <legend>Что нужно сделать</legend>
+          <label><input type="checkbox"> Проверить условия заказа</label>
+          <label><input type="checkbox"> Зафиксировать результат по задаче</label>
+        </fieldset>
+        <div class="crm-quiz__actions">
+          <button type="button" class="btn btn--primary" id="crm-order-next">Передать на следующий этап</button>
+        </div>
+        <details class="crm-order__history" open>
+          <summary>История заказа</summary>
+          <ul></ul>
+        </details>
+        <p class="crm-order__status" role="status"></p>
+      </section>
+
       <p class="crm-quiz__source"></p>
       <div class="crm-quiz__actions">
         <button type="button" class="btn btn--outline" id="crm-quiz-edit">Изменить ответы</button>
